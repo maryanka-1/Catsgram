@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    username: kitty
+    password: purrrrrr
+    url: jdbc:postgresql://localhost:5432/cats
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  application:
+    name: catsgram
+logging:
+  level:
+    org.springframework.boot.autoconfigure.orm.jpa: DEBUG
+    com.example.catsgram: DEBUG
+    org:
+      zalando:
+        logbook: TRACE
