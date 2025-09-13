@@ -33,13 +33,4 @@ public class Post {
 
     @Column(name = "description")
     private String description;
-
-
-//    public Post(String description, Integer id, @NonNull User author, @NonNull String photoUrl) {
-//        this.description = description;
-//        this.id = id;
-//        this.author = author;
-//        this.creationDate = LocalDate.now();
-//        this.photoUrl = photoUrl;
-//    }
 }

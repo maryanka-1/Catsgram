@@ -20,6 +20,7 @@ import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -77,19 +78,7 @@ public class PostService {
         return repository.findAll(specification);
     }
 //через follow +
-    public List<Post> getFeed(String userId, String sort, int size){
-       Long feedId = feedRepository.findByOwnerId(userId)
-               .orElseThrow(()-> new IllegalArgumentException("user not found"))
-               .getId();
-       return getPostsByFeedId(feedId, sort, size);
-    }
 
-    private List<Post> getPostsByFeedId(Long feedId, String sort, int size) {
-        Feed feed = feedRepository.findById(feedId).orElseThrow(()->new IllegalArgumentException("Feed not found"));
-        if(feed.getFriends().isEmpty()){
-            return
-        }
-    }
 
 
     public Collection<Post> findPostsByUser(User owner) {

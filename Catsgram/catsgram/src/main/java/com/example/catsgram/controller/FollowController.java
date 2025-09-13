@@ -1,6 +1,7 @@
 package com.example.catsgram.controller;
 
 import com.example.catsgram.model.Follow;
+import com.example.catsgram.model.User;
 import com.example.catsgram.service.FollowService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,22 +12,19 @@ import java.util.List;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
+@RequestMapping("/follows")
 public class FollowController {
     private final FollowService followService;
 
-//    @GetMapping("/feed")
-//    public List<Post> getFeed(@RequestParam ("id") String userId,
-//                              @RequestParam(value = "max", defaultValue = "10") int max){
-//        return followService.getFollowFeed(userId, max);
-//    }
-//
-//    @PostMapping("/subscribe")
-//    public boolean subscribe(@RequestBody Follow follow){
-//        return followService.subscribe(follow);
-//    }
+    @DeleteMapping
+    public boolean deleteFollow(@RequestParam String author,
+                                     @RequestParam String follower){
+        return followService.unfollow(author, follower);
+    }
 
-    @GetMapping("/feeds")
-    public List<Follow> getAllFollow(){
-        return followService.getListFollow();
+    @PostMapping
+    public Follow follow(@RequestParam String author,
+                         @RequestParam String follower){
+        return followService.save(author,follower);
     }
 }

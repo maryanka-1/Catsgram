@@ -18,5 +18,5 @@ public interface ChatRepository extends JpaRepository <Message, String> {
     @Modifying
     @Transactional
     @Query("update Message set userRead = true where id=?1")
-    public int markAsRead(Long id);
+    int markAsRead(Long id);
 }
