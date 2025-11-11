@@ -79,8 +79,6 @@ public class PostService {
     }
 //через follow +
 
-
-
     public Collection<Post> findPostsByUser(User owner) {
         Collection<Post> result = repository.findByAuthor(owner);
         if (!result.isEmpty()) {

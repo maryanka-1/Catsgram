@@ -65,12 +65,12 @@ public class ErrorHandler {
                 .build();
     }
 
-    @ExceptionHandler
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleThrowable(final Throwable e) {
-        return ErrorResponse.builder()
-                .success(false)
-                .error("Произошла ошибка: " + e.getMessage())
-                .build();
-    }
+//    @ExceptionHandler
+//    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+//    public ErrorResponse handleThrowable(final Throwable e) {
+//        return ErrorResponse.builder()
+//                .success(false)
+//                .error("Произошла ошибка: " + e.getMessage())
+//                .build();
+//    }
 }

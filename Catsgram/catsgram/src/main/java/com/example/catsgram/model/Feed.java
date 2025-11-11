@@ -3,7 +3,9 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -20,7 +22,7 @@ public class Feed {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "feed_friends", joinColumns = @JoinColumn(name="feed_id"))
     @Column(name = "friends_email", nullable = false)
-    private List<String> friends = new ArrayList<>();
+    private Set<String> friends = new HashSet<>();
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", nullable = false)

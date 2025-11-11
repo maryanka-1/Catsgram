@@ -1,6 +1,5 @@
 package com.example.catsgram.service;
 
-import com.example.catsgram.dao.UserDao;
 import com.example.catsgram.exceptions.InvalidEmailException;
 import com.example.catsgram.exceptions.InvalidNickException;
 import com.example.catsgram.exceptions.UserAlreadyExistException;
@@ -18,7 +17,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository repository;
-    private final UserDao userDao;
+
 
     public List<User> getListUsers() {
         return repository.findAll();

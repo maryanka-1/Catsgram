@@ -12,8 +12,8 @@ import lombok.*;
 @Table(name="cat_follow")
 public class Follow {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(unique = true)
+    private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="author_id")
@@ -22,4 +22,5 @@ public class Follow {
     @JoinColumn(name="follower_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private User follower;
+
 }
