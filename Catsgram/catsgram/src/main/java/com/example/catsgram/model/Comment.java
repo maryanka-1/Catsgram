@@ -23,11 +23,11 @@ public class Comment {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "author_id")
-    @JsonBackReference
+//    @JsonBackReference
     private User author;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonBackReference
+//    @JsonBackReference
     @JoinColumn(name = "post_id", nullable = false)
     @MapsId("postId")
     private Post post;

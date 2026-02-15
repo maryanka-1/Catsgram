@@ -1,7 +1,6 @@
 package com.example.catsgram.service;
 
 import com.example.catsgram.exceptions.PostNotFoundException;
-import com.example.catsgram.model.Feed;
 import com.example.catsgram.model.Post;
 import com.example.catsgram.model.User;
 import com.example.catsgram.model.dto.PostRequest;
@@ -19,8 +18,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -31,10 +28,6 @@ public class PostService {
     private final FollowRepository followRepository;
     private final FeedRepository feedRepository;
 
-    public List<Post> getPosts() {
-        return repository.findAll();
-    }
-
     public Post createPost(PostRequest dto) {
         User author = userService.findUserById(dto.getAuthor());
         Post post = Post.builder()
@@ -44,6 +37,12 @@ public class PostService {
                 .author(author)
                 .build();
         return repository.save(post);
+    }
+
+    public void addPostFromCsv(Post post) {
+        if (post != null) {
+            repository.save(post);
+        }
     }
 
     public Post findPostById(Long id) {
@@ -84,5 +83,9 @@ public class PostService {
         if (!result.isEmpty()) {
             return result;
         } else throw new PostNotFoundException("Post not found");
+    }
+
+    public void addAll(List<Post> batch) {
+        repository.addAll(batch);
     }
 }

@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -24,7 +23,7 @@ public class UserService {
     }
 
     @Transactional
-    public void addUser(User user) {
+    public void add(User user) {
 
         if (user.getEmail().isEmpty()) {
             throw new InvalidEmailException("Адрес электронной почты не может быть пустым.");
@@ -61,5 +60,9 @@ public class UserService {
     public User findUserById(String id) {
 //        return repository.findById(id).orElseThrow(()-> new UserNotFoundException("User not found"));
         return  repository.findById(id).orElse(null);
+    }
+
+    public void addAll(List<User> batch) {
+        repository.addAll(batch);
     }
 }

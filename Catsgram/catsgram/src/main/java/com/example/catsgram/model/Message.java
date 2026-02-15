@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -27,7 +28,7 @@ public class Message {
 
     @Column(name = "send_date")
     @Builder.Default
-    private LocalDate data = LocalDate.now();
+    private LocalDateTime data = LocalDateTime.now();
 
     @Column(name = "message")
     private String message;

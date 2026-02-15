@@ -1,27 +1,22 @@
 package com.example.catsgram.controller;
 
 import com.example.catsgram.exceptions.IncorrectParamException;
-import com.example.catsgram.model.Feed;
 import com.example.catsgram.model.Post;
 import com.example.catsgram.model.User;
 import com.example.catsgram.model.dto.PostRequest;
-import com.example.catsgram.repository.PostRepository;
+import com.example.catsgram.service.CsvExecutorService;
 import com.example.catsgram.service.PostService;
 import com.example.catsgram.service.UserService;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
+import com.example.catsgram.service.mapper.PostCsvMapper;
+import com.example.catsgram.service.saver.PostEntitySaver;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 //import java.util.logging.Logger;
@@ -31,8 +26,15 @@ import java.util.List;
 //@Slf4j
 public class PostController {
     private final PostService postService;
+    private final UserService userService;
     private static final Logger log = LoggerFactory.getLogger(PostController.class);
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private final CsvExecutorService<Post> csvExecutorService;
+
+    @GetMapping("/posts/execute")
+    public void execute() throws InterruptedException {
+        csvExecutorService.execute(new PostCsvMapper(userService), new PostEntitySaver(postService), "posts.csv", new Post());
+    }
 
     @GetMapping("/posts")
     public List<Post> getListPosts(@RequestParam(value = "sort", defaultValue = "desc", required = false) String typeSort,
@@ -79,11 +81,6 @@ public class PostController {
         Collection<Post> postsOfUser = postService.findPostsByUser(owner);
         log.info("Посты пользователя {}", owner.getNickname());
         return postsOfUser;
-    }
-
-    @GetMapping("/all_posts")
-    public List<Post> getAllPosts(){
-        return postService.getPosts();
     }
 
 }

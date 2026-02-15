@@ -3,7 +3,6 @@ package com.example.catsgram.service;
 import com.example.catsgram.exceptions.FeedNotFoundException;
 import com.example.catsgram.model.Feed;
 import com.example.catsgram.model.Follow;
-import com.example.catsgram.model.Post;
 import com.example.catsgram.model.User;
 import com.example.catsgram.repository.FeedRepository;
 import com.example.catsgram.repository.FollowRepository;

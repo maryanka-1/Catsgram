@@ -1,11 +1,14 @@
 package com.example.catsgram.controller;
 
 import com.example.catsgram.model.User;
+import com.example.catsgram.service.CsvExecutorService;
 import com.example.catsgram.service.UserService;
+import com.example.catsgram.service.mapper.UserCsvMapper;
+import com.example.catsgram.service.saver.UserEntitySaver;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
-import org.zalando.logbook.*;
+
 import java.io.IOException;
 import java.util.*;
 
@@ -17,6 +20,15 @@ import java.util.*;
 public class UserController {
 
     private final UserService service;
+    private final CsvExecutorService<User> csvExecutorService;
+
+    @GetMapping("/execute")
+    public int execute() throws InterruptedException {
+        log.debug("количество пользователей до добавления: {}", service.getListUsers().size());
+        csvExecutorService.execute(new UserCsvMapper(), new UserEntitySaver(service), "users.csv", new User());
+
+        return service.getListUsers().size();
+    }
 
     @GetMapping
     public Collection<User> getUsers() throws IOException {
@@ -28,14 +40,14 @@ public class UserController {
 
     @PostMapping
     public User createUser(@RequestBody User newUser) {
-        service.addUser(newUser);
+        service.add(newUser);
         log.info("Пользователь {} был создан", newUser.toString());
         return newUser;
     }
 
     @PutMapping
     public User updateUser(@RequestBody User newUser) {
-        service.addUser(newUser);
+        service.add(newUser);
         log.info("Пользователь {} был обновлен", newUser.toString());
         return newUser;
     }

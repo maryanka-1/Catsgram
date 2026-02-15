@@ -3,14 +3,17 @@ package com.example.catsgram.service;
 
 import com.example.catsgram.model.Comment;
 import com.example.catsgram.model.CommentId;
+import com.example.catsgram.model.dto.CommentResponse;
 import com.example.catsgram.repository.CommentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,7 +23,7 @@ public class CommentService {
     private final PostService postService;
     private final UserService userService;
 
-    public Comment add(Long postId, String userId, String text) {
+    public CommentResponse add(Long postId, String userId, String text) {
         Comment newComment = Comment.builder()
                 .id(CommentId.builder()
                         .postId(postId)
@@ -30,8 +33,10 @@ public class CommentService {
                 .author(userService.findUserById(userId))
                 .text(text)
                 .build();
-        return commentRepository.save(newComment);
+        Comment comment = commentRepository.save(newComment);
+        return mapToCommentResponse(comment);
     }
+
 
     public boolean deleteComment(Long postId, long serviceNumber) {
         try {
@@ -49,10 +54,36 @@ public class CommentService {
         }
     }
 
-    public Page<Comment> getPageComments(Long postId, int size, int page) {
+    public List<CommentResponse> getPageComments(Long postId, int size, int page) {
         Sort sort = Sort.by(Sort.Order.asc("id.serviceNumber"));
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        return commentRepository.findById_PostId(postId, pageable);
+        List<Comment> byIdPostId = commentRepository.findById_PostId(postId, pageable).getContent();
+        List<CommentResponse> result = new ArrayList<>();
+        byIdPostId.stream()
+                .forEach(comment -> {
+                    result.add(mapToCommentResponse(comment));
+                });
+        return result;
+
+    }
+
+    private CommentResponse mapToCommentResponse(Comment comment) {
+        return CommentResponse.builder()
+                .creationDate(comment.getCreationDate())
+                .id(CommentResponse.CommentIdDTO.builder()
+                        .postId(comment.getId() != null ? comment.getId().getPostId() : null)
+                        .serviceNumber(comment.getId() != null ? comment.getId().getServiceNumber() : null)
+                        .build())
+                .author(CommentResponse.UserDTO.builder()
+                        .id(comment.getAuthor() != null ? comment.getAuthor().getId() : null)
+                        .nickname(comment.getAuthor() != null ? comment.getAuthor().getNickname() : null)
+                        .build())
+                .post(CommentResponse.PostDTO.builder()
+                        .id(comment.getPost() != null ? comment.getPost().getId() : null)
+                        .description(comment.getPost() != null ? comment.getPost().getDescription() : null)
+                        .build())
+                .textComment(comment.getText())
+                .build();
     }
 }

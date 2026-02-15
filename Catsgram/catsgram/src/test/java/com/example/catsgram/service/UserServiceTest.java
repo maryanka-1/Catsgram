@@ -43,7 +43,7 @@ class UserServiceTest {
     @Test
     void shouldAddAndGetOneMoreUsers() {
         int expected = userService.getListUsers().size() + 1;
-        userService.addUser(user);
+        userService.add(user);
         List<User> listUsers=userService.getListUsers();
         int actual = listUsers.size();
         assertThat(expected).isEqualTo(actual);
