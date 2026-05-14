@@ -63,6 +63,6 @@ public class UserService {
     }
 
     public void addAll(List<User> batch) {
-        repository.addAll(batch);
+        repository.saveAll(batch);
     }
 }

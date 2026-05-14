@@ -16,11 +16,10 @@ public class PostCsvMapper implements CsvMapper<Post>{
     public Post map(String value) {
         String[] values = value.split(",");
         return Post.builder()
-                .id(Long.valueOf(values[0]))
-                .author(userService.findUserById(values[1]))
-                .description(values[2])
-                .photoUrl(values[3])
-                .creationDate(LocalDate.parse(values[4]))
+                .author(userService.findUserById(values[0]))
+                .description(values[1])
+                .photoUrl(values[2])
+                .creationDate(LocalDate.parse(values[3]))
                 .build();
     }
 }

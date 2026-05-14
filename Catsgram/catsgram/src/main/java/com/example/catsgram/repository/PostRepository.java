@@ -18,5 +18,5 @@ public interface PostRepository extends JpaRepository<Post, Long>, JpaSpecificat
     List<Post> findByAuthor(User author);
     Page<Post> findByAuthorEmailIn(Collection<String> emails, Pageable page);
 
-    void addAll(List<Post> batch);
+
 }

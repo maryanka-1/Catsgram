@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
@@ -32,8 +33,8 @@ public class PostController {
     private final CsvExecutorService<Post> csvExecutorService;
 
     @GetMapping("/posts/execute")
-    public void execute() throws InterruptedException {
-        csvExecutorService.execute(new PostCsvMapper(userService), new PostEntitySaver(postService), "posts.csv", new Post());
+    public void execute() throws InterruptedException, IOException {
+        csvExecutorService.execute(new PostCsvMapper(userService), new PostEntitySaver(postService), "posts.csv", Post.builder().photoUrl("POISON_PILL").build());
     }
 
     @GetMapping("/posts")

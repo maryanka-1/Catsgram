@@ -19,6 +19,5 @@ public interface UserRepository extends JpaRepository<User, String> {
             "from User u "+
             "where u.email = ?1")
     User findUserByEmail(String email);
-
-    void addAll(List<User> batch);
+    
 }

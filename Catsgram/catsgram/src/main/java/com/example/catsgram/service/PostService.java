@@ -86,6 +86,6 @@ public class PostService {
     }
 
     public void addAll(List<Post> batch) {
-        repository.addAll(batch);
+        repository.saveAll(batch);
     }
 }

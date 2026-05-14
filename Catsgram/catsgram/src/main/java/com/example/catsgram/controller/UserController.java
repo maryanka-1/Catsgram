@@ -23,7 +23,7 @@ public class UserController {
     private final CsvExecutorService<User> csvExecutorService;
 
     @GetMapping("/execute")
-    public int execute() throws InterruptedException {
+    public int execute() throws InterruptedException, IOException {
         log.debug("количество пользователей до добавления: {}", service.getListUsers().size());
         csvExecutorService.execute(new UserCsvMapper(), new UserEntitySaver(service), "users.csv", new User());
 
